@@ -56,15 +56,25 @@ interface Work {
   /** Tecnología -> id de icono (mdi:…, simple-icons:…, ri:…). Partial porque TS infiere
    *  en cada puesto las claves de los demás como opcionales. */
   skills?: Partial<Record<string, string>>;
+  /** Puestos dentro de la empresa, con sus fechas; las etapas apuntan a uno por su índice */
+  roles?: Array<Role>;
   /** Etapas del puesto; el puesto que las tiene se muestra a fondo */
   phases?: Array<Phase>;
   /** Áreas de trabajo; sus ítems son las responsabilidades agrupadas */
   areas?: Array<Area>;
 }
 
+interface Role {
+  name: string;
+  startDate: MonthYear;
+  endDate: MonthYear | null;
+}
+
 interface Phase {
   name: string;
   period: string;
+  /** Índice en `roles` del puesto en que se hizo esta etapa */
+  role?: number;
   summary: string;
   tech: Array<string>;
 }

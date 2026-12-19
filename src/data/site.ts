@@ -39,11 +39,11 @@ export const HERO = {
 export const SECTIONS = {
   experiencia: "Mi puesto actual a fondo y, debajo, los anteriores.",
   experienciaEtapas: "Las etapas se solapan: cada una se apoya en la anterior.",
-  caso: "Un proyecto contado de principio a fin, anonimizado.",
+  caso: "Casos reales construidos sobre la plataforma de agentes, anonimizados: el problema, lo que construí y lo que cambió.",
   arquitectura:
-    "La plataforma de agentes con la que trabajo: cada componente es un servicio en su propio pod de Kubernetes, con escalado independiente, y todo el recorrido de una petición queda trazado.",
+    "La plataforma de agentes con la que trabajo, en un clúster OpenShift o en VMs de Azure: canales de entrada, agentes que se coordinan por A2A, servidores MCP hacia los sistemas del cliente y un LLM gateway que no se ata a ningún proveedor de modelos, con seguridad, estado y telemetría como piezas propias.",
   arquitecturaPie:
-    "Recorrido de una petición: API, guardrails de entrada, orquestador, agentes especializados con su contexto y herramientas, LLM gateway y guardrails de salida.",
+    "Usuarios y sistemas usan directamente los canales: una interfaz de chat o un orquestador de jobs. Los agentes usan las herramientas a través de MCP y los modelos a través de LiteLLM, sea cual sea el proveedor. Los guardrails validan el tráfico de los canales, y la telemetría sale por OpenTelemetry hacia MLflow y New Relic.",
   harness:
     "Cómo trabajo con agentes de código: un harness que convierte cada feature en un flujo verificable, con un único gate humano y la evidencia en disco.",
   harnessPie:
@@ -54,6 +54,6 @@ export const SECTIONS = {
   documentos: "Notas técnicas sobre lo que construyo: agentes, plataformas y DevOps.",
   // {n} se sustituye por el número de skills de cv.json.
   stack: "Las {n} tecnologías con las que trabajo, por dominio.",
-  formacion: "Estudios y certificaciones.",
+  formacion: "Estudios, certificaciones y cursos.",
   contacto: "Si quieres montar una plataforma de agentes o llevar un caso de uso a producción, hablemos.",
 };

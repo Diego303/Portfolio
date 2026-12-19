@@ -1,6 +1,20 @@
 ---
 import { SECTIONS } from "@/data/site";
-// El diagrama es el SVG de la referencia V4, sin cambios.
+// Diagrama general de la plataforma, agnóstico de herramientas: consumidores directos a los canales, guardrails,
+// agentes con A2A, servidores MCP, LLM gateway hacia varios proveedores, estado y telemetría. Dos versiones:
+// horizontal (.dk) y vertical para móvil (.mb). Los colores de cada tipo de conexión (t-usr, t-a2a…) están en
+// v4.css; los marcadores llevan ids ad-* y am-*.
+// Los dos <svg> los genera scripts/diagrama-arquitectura.py: para cambiar cajas o conexiones, edita el script
+// y ejecútalo (python3 scripts/diagrama-arquitectura.py); no los toques a mano.
+// main.js quita los paquetes animados (animateMotion de #arquitectura) con prefers-reduced-motion.
+const LEGEND = [
+  { t: "usr", label: "Tráfico de usuario" },
+  { t: "a2a", label: "A2A" },
+  { t: "mcp", label: "MCP" },
+  { t: "llm", label: "LLM API" },
+  { t: "seg", label: "Validación" },
+  { t: "otel", label: "Telemetría OTLP" },
+];
 ---
 
 <section class="block" id="arquitectura">
@@ -9,55 +23,194 @@ import { SECTIONS } from "@/data/site";
       <h2>Arquitectura<i></i></h2>
       <p>{SECTIONS.arquitectura}</p>
     </div>
-    <figure class="arch">
-      <div class="arch-scroll" tabindex="0" aria-label="Diagrama de la plataforma; desliza para verlo entero">
-<svg viewBox="0 0 1000 440" role="img" aria-label="Plataforma de agentes en Kubernetes. El usuario llama a la API; la petición pasa por los guardrails de entrada y llega al orquestador, que reparte el trabajo entre agentes especializados mediante A2A. Los agentes usan RAG, memoria, skills, MCP servers propios conectados a los sistemas del cliente y el LLM gateway hacia los proveedores de modelos. La respuesta sale por los guardrails de salida. Todo queda trazado con OpenTelemetry.">
-<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" style="fill:rgba(var(--teal-rgb),.8)"/></marker></defs>
-<rect x="100" y="24" width="776" height="392" rx="18" class="g-k8s"/>
-<text x="122" y="50" class="g-lab">KUBERNETES</text><text x="216" y="50" class="g-s">un componente, un pod</text>
-<circle cx="46" cy="196" r="8" fill="none" style="stroke:rgba(var(--cream-rgb),.7)" stroke-width="1.4"/><path d="M30 224 C30 210 62 210 62 224" fill="none" style="stroke:rgba(var(--cream-rgb),.7)" stroke-width="1.4"/><text x="46" y="246" text-anchor="middle" class="g-t">Usuario</text>
-<rect x="124" y="140" width="70" height="150" rx="10" class="g-box"/><text x="159.0" y="220.0" text-anchor="middle" class="g-t">API</text>
-<rect x="232" y="140" width="128" height="50" rx="10" class="g-box"/><text x="296.0" y="162.0" text-anchor="middle" class="g-t">Guardrails</text><text x="296.0" y="178.0" text-anchor="middle" class="g-s">entrada</text>
-<rect x="232" y="240" width="128" height="50" rx="10" class="g-box"/><text x="296.0" y="262.0" text-anchor="middle" class="g-t">Guardrails</text><text x="296.0" y="278.0" text-anchor="middle" class="g-s">salida</text>
-<rect x="400" y="150" width="126" height="130" rx="10" class="g-box g-key"/><text x="463.0" y="220.0" text-anchor="middle" class="g-t big">Orquestador</text>
-<text x="536" y="207" class="g-lab">A2A</text>
-<rect x="572" y="96" width="108" height="44" rx="10" class="g-box"/><text x="626.0" y="123.0" text-anchor="middle" class="g-t">Agente A</text>
-<rect x="572" y="193" width="108" height="44" rx="10" class="g-box"/><text x="626.0" y="220.0" text-anchor="middle" class="g-t">Agente B</text>
-<rect x="572" y="290" width="108" height="44" rx="10" class="g-box"/><text x="626.0" y="317.0" text-anchor="middle" class="g-t">Agente C</text>
-<text x="626" y="84" text-anchor="middle" class="g-s">agentes especializados</text>
-<path d="M712 82 V322" class="g-e"/>
-<rect x="736" y="62" width="120" height="40" rx="10" class="g-box"/><text x="796.0" y="87.0" text-anchor="middle" class="g-t">RAG</text>
-<path d="M712 82 H734" class="g-e" marker-end="url(#ar)"/>
-<rect x="736" y="122" width="120" height="40" rx="10" class="g-box"/><text x="796.0" y="147.0" text-anchor="middle" class="g-t">Memoria</text>
-<path d="M712 142 H734" class="g-e" marker-end="url(#ar)"/>
-<rect x="736" y="182" width="120" height="40" rx="10" class="g-box"/><text x="796.0" y="207.0" text-anchor="middle" class="g-t">Skills</text>
-<path d="M712 202 H734" class="g-e" marker-end="url(#ar)"/>
-<rect x="736" y="242" width="120" height="40" rx="10" class="g-box"/><text x="796.0" y="267.0" text-anchor="middle" class="g-t">MCP servers</text>
-<path d="M712 262 H734" class="g-e" marker-end="url(#ar)"/>
-<rect x="736" y="302" width="120" height="40" rx="10" class="g-box"/><text x="796.0" y="327.0" text-anchor="middle" class="g-t">LLM Gateway</text>
-<path d="M712 322 H734" class="g-e" marker-end="url(#ar)"/>
-<rect x="896" y="239" width="96" height="46" rx="10" class="g-ext"/><text x="944.0" y="259.0" text-anchor="middle" class="g-t">Sistemas</text><text x="944.0" y="275.0" text-anchor="middle" class="g-s">del cliente</text>
-<rect x="896" y="299" width="96" height="46" rx="10" class="g-ext"/><text x="944.0" y="319.0" text-anchor="middle" class="g-t">Proveedores</text><text x="944.0" y="335.0" text-anchor="middle" class="g-s">de modelos</text>
-<path d="M856 262 H894" class="g-e" marker-end="url(#ar)"/>
-<path d="M856 322 H894" class="g-e" marker-end="url(#ar)"/>
-<path d="M58 192 C 92 192, 98 186, 122 186" class="g-e" marker-end="url(#ar)"/>
-<path d="M124 252 C 98 252, 92 226, 60 226" class="g-e" marker-end="url(#ar)"/>
-<path d="M194 165 H230" class="g-e" marker-end="url(#ar)"/>
-<path d="M360 165 H398" class="g-e" marker-end="url(#ar)"/>
-<path d="M400 265 H362" class="g-e" marker-end="url(#ar)"/>
-<path d="M232 265 H196" class="g-e" marker-end="url(#ar)"/>
-<path d="M526 215 C 550 215, 548 118, 570 118" class="g-e" marker-end="url(#ar)"/>
-<path d="M526 215 H570" class="g-e" marker-end="url(#ar)"/>
-<path d="M526 215 C 550 215, 548 312, 570 312" class="g-e" marker-end="url(#ar)"/>
-<path d="M680 118 H712 M680 215 H712 M680 312 H712" class="g-e"/>
-<text x="124" y="384" class="g-lab">OPENTELEMETRY</text><text x="244" y="384" class="g-s">una traza por petición, de punta a punta</text>
-<path d="M124 398 H854" style="stroke:rgba(var(--cream-rgb),.12)" stroke-width="1"/>
-<path d="M124 398 H194 M232 398 H360 M400 398 H526 M572 398 H680 M736 398 H856" class="g-otel"/>
-<path id="flow" d="M58 192 C 92 192, 98 186, 124 186 L 194 165 H 400 L 463 215 H 572 L 680 215 H 712 V 322 H 856" fill="none" stroke="none"/>
-<circle r="4.5" class="g-pk"><animateMotion dur="6s" repeatCount="indefinite" rotate="auto"><mpath href="#flow"/></animateMotion></circle>
+    <figure class="arch arch-dual">
+      <div class="arch-scroll" tabindex="0" aria-label="Diagrama general de la plataforma de agentes">
+<svg class="dk" viewBox="0 0 1120 640" role="img" aria-label="Plataforma de agentes de IA en un clúster OpenShift o en máquinas virtuales de Azure. Los consumidores, usuarios y sistemas, usan directamente los canales: una interfaz de chat (Open WebUI) o un orquestador de jobs. Los canales pasan el trabajo a los agentes (supervisores, especialistas y agente directo), que se comunican por A2A y usan las herramientas a través de servidores MCP remotos, locales y propios, conectados a SaaS, cloud pública y sistemas propios. Los agentes llaman a los modelos a través del LLM gateway, LiteLLM, hacia cualquier proveedor de modelos: Azure, AWS, Google, OpenAI, Anthropic o modelos propios en una VM con GPU, y guardan su estado en PostgreSQL. Los guardrails validan el tráfico de los canales en los dos sentidos. Canales, agentes y servidores MCP envían su telemetría por OpenTelemetry al OTel Collector, que la reparte a MLflow y a New Relic.">
+<defs><marker id="ad-a2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="d-m t-a2a"/></marker><marker id="ad-a2a-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L1,5 L10,9 z" class="d-m t-a2a"/></marker><marker id="ad-dat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="d-m t-dat"/></marker><marker id="ad-dat-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L1,5 L10,9 z" class="d-m t-dat"/></marker><marker id="ad-ext" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="d-m t-ext"/></marker><marker id="ad-ext-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L1,5 L10,9 z" class="d-m t-ext"/></marker><marker id="ad-llm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="d-m t-llm"/></marker><marker id="ad-llm-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L1,5 L10,9 z" class="d-m t-llm"/></marker><marker id="ad-mcp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="d-m t-mcp"/></marker><marker id="ad-mcp-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L1,5 L10,9 z" class="d-m t-mcp"/></marker><marker id="ad-otel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="d-m t-otel"/></marker><marker id="ad-otel-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L1,5 L10,9 z" class="d-m t-otel"/></marker><marker id="ad-seg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="d-m t-seg"/></marker><marker id="ad-seg-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L1,5 L10,9 z" class="d-m t-seg"/></marker><marker id="ad-usr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="d-m t-usr"/></marker><marker id="ad-usr-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L1,5 L10,9 z" class="d-m t-usr"/></marker></defs>
+<rect x="232" y="20" width="656" height="600" rx="16" class="g-k8s"/>
+<rect x="28" y="212" width="176" height="120" rx="12" class="g-ext"/>
+<rect x="256" y="60" width="176" height="80" rx="12" class="d-grp t-seg"/>
+<rect x="256" y="212" width="176" height="120" rx="12" class="d-grp t-usr"/>
+<rect x="472" y="60" width="392" height="80" rx="12" class="d-grp t-llm"/>
+<rect x="472" y="192" width="176" height="160" rx="12" class="d-grp t-a2a"/>
+<rect x="688" y="192" width="176" height="160" rx="12" class="d-grp t-mcp"/>
+<rect x="472" y="388" width="130" height="80" rx="12" class="d-grp t-dat"/>
+<rect x="256" y="516" width="608" height="80" rx="12" class="d-grp t-otel"/>
+<rect x="916" y="26" width="176" height="156" rx="12" class="g-ext"/>
+<rect x="916" y="192" width="176" height="160" rx="12" class="g-ext"/>
+<rect x="916" y="526" width="176" height="80" rx="12" class="g-ext"/>
+<path d="M204,272 H256" class="d-e t-usr" marker-end="url(#ad-usr)"/>
+<path d="M432,272 H472" class="d-e t-a2a" marker-end="url(#ad-a2a)"/>
+<path d="M648,272 H688" class="d-e t-mcp" marker-end="url(#ad-mcp)"/>
+<path d="M864,272 H916" class="d-e t-ext" marker-end="url(#ad-ext)"/>
+<path d="M344,212 V140" class="d-e t-seg" marker-end="url(#ad-seg)" marker-start="url(#ad-seg-s)"/>
+<path d="M560,192 V140" class="d-e t-llm" marker-end="url(#ad-llm)"/>
+<path d="M598.1,110 H916" class="d-e t-llm" marker-end="url(#ad-llm)"/>
+<path d="M537,352 V388" class="d-e t-dat" marker-end="url(#ad-dat)"/>
+<path d="M344,332 V516" class="d-e t-otel" marker-end="url(#ad-otel)"/>
+<path d="M630,352 V516" class="d-e t-otel" marker-end="url(#ad-otel)"/>
+<path d="M776,352 V516" class="d-e t-otel" marker-end="url(#ad-otel)"/>
+<path d="M574.2,566 H339.6" class="d-e t-otel" marker-end="url(#ad-otel)"/>
+<path d="M685.8,566 H916" class="d-e t-otel" marker-end="url(#ad-otel)"/>
+<path id="ad-flow0" d="M204,272 H916" fill="none" stroke="none"/><circle r="4.5" class="g-pk"><animateMotion dur="6s" begin="0s" repeatCount="indefinite"><mpath href="#ad-flow0"/></animateMotion></circle><path id="ad-flow1" d="M560,226 V110 H916" fill="none" stroke="none"/><circle r="4.5" class="g-pk d-pk-llm"><animateMotion dur="5s" begin="1.5s" repeatCount="indefinite"><mpath href="#ad-flow1"/></animateMotion></circle>
+<text x="250" y="44" class="g-lab">CLÚSTER · OPENSHIFT / AZURE VM</text>
+<text x="42" y="233" class="g-lab d-lab t-ext">CONSUMIDORES</text>
+<rect x="42" y="246" width="148" height="32" rx="8" class="g-box d-pill t-ext"/>
+<text x="116" y="266.7" text-anchor="middle" class="g-t d-t">Usuarios</text>
+<rect x="42" y="286" width="148" height="32" rx="8" class="g-box d-pill t-ext"/>
+<text x="116" y="306.7" text-anchor="middle" class="g-t d-t">Sistemas</text>
+<text x="270" y="81" class="g-lab d-lab t-seg">SEGURIDAD Y GOBIERNO</text>
+<rect x="270" y="94" width="148" height="32" rx="8" class="g-box d-pill t-seg"/>
+<text x="344" y="114.7" text-anchor="middle" class="g-t d-t">Guardrails</text>
+<text x="270" y="233" class="g-lab d-lab t-usr">CANALES</text>
+<rect x="270" y="246" width="148" height="32" rx="8" class="g-box d-pill t-usr"/>
+<text x="344" y="266.7" text-anchor="middle" class="g-t d-t">Open WebUI</text>
+<rect x="270" y="286" width="148" height="32" rx="8" class="g-box d-pill t-usr"/>
+<text x="344" y="306.7" text-anchor="middle" class="g-t d-t">Orquestador de jobs</text>
+<text x="486" y="81" class="g-lab d-lab t-llm">LLM GATEWAY</text>
+<rect x="521.9" y="94" width="76.2" height="32" rx="8" class="g-box d-pill t-llm"/>
+<text x="560" y="114.7" text-anchor="middle" class="g-t d-t">LiteLLM</text>
+<text x="486" y="213" class="g-lab d-lab t-a2a">AGENTES</text>
+<rect x="486" y="226" width="148" height="32" rx="8" class="g-box d-pill t-a2a"/>
+<text x="560" y="246.7" text-anchor="middle" class="g-t d-t">Supervisores</text>
+<rect x="486" y="266" width="148" height="32" rx="8" class="g-box d-pill t-a2a"/>
+<text x="560" y="286.7" text-anchor="middle" class="g-t d-t">Especialistas</text>
+<rect x="486" y="306" width="148" height="32" rx="8" class="g-box d-pill t-a2a"/>
+<text x="560" y="326.7" text-anchor="middle" class="g-t d-t">Agente directo</text>
+<text x="702" y="213" class="g-lab d-lab t-mcp">SERVIDORES MCP</text>
+<rect x="702" y="226" width="148" height="32" rx="8" class="g-box d-pill t-mcp"/>
+<text x="776" y="246.7" text-anchor="middle" class="g-t d-t">Remotos</text>
+<rect x="702" y="266" width="148" height="32" rx="8" class="g-box d-pill t-mcp"/>
+<text x="776" y="286.7" text-anchor="middle" class="g-t d-t">Locales</text>
+<rect x="702" y="306" width="148" height="32" rx="8" class="g-box d-pill t-mcp"/>
+<text x="776" y="326.7" text-anchor="middle" class="g-t d-t">Propios</text>
+<text x="486" y="409" class="g-lab d-lab t-dat">ESTADO</text>
+<rect x="486" y="422" width="102" height="32" rx="8" class="g-box d-pill t-dat"/>
+<text x="537" y="442.7" text-anchor="middle" class="g-t d-t">PostgreSQL</text>
+<text x="270" y="537" class="g-lab d-lab t-otel">OBSERVABILIDAD</text>
+<rect x="268.4" y="550" width="71.2" height="32" rx="8" class="g-box d-pill t-otel"/>
+<text x="304" y="570.7" text-anchor="middle" class="g-t d-t">MLflow</text>
+<rect x="574.2" y="550" width="111.6" height="32" rx="8" class="g-box d-pill t-otel"/>
+<text x="630" y="570.7" text-anchor="middle" class="g-t d-t">OTel Collector</text>
+<text x="930" y="47" class="g-lab d-lab t-id">MODELOS</text>
+<rect x="930" y="60" width="72" height="32" rx="8" class="g-box d-pill t-id"/>
+<text x="966" y="80.7" text-anchor="middle" class="g-t d-t">Azure</text>
+<rect x="1006" y="60" width="72" height="32" rx="8" class="g-box d-pill t-id"/>
+<text x="1042" y="80.7" text-anchor="middle" class="g-t d-t">AWS</text>
+<rect x="930" y="100" width="72" height="32" rx="8" class="g-box d-pill t-id"/>
+<text x="966" y="120.7" text-anchor="middle" class="g-t d-t">Google</text>
+<rect x="1006" y="100" width="72" height="32" rx="8" class="g-box d-pill t-id"/>
+<text x="1042" y="120.7" text-anchor="middle" class="g-t d-t">OpenAI</text>
+<rect x="930" y="140" width="72" height="32" rx="8" class="g-box d-pill t-id"/>
+<text x="966" y="160.7" text-anchor="middle" class="g-t d-t">Anthropic</text>
+<rect x="1006" y="140" width="72" height="32" rx="8" class="g-box d-pill t-id"/>
+<text x="1042" y="160.7" text-anchor="middle" class="g-t d-t">VM GPU</text>
+<text x="930" y="213" class="g-lab d-lab t-ext">HERRAMIENTAS</text>
+<rect x="930" y="226" width="148" height="32" rx="8" class="g-box d-pill t-ext"/>
+<text x="1004" y="246.7" text-anchor="middle" class="g-t d-t">SaaS</text>
+<rect x="930" y="266" width="148" height="32" rx="8" class="g-box d-pill t-ext"/>
+<text x="1004" y="286.7" text-anchor="middle" class="g-t d-t">Cloud pública</text>
+<rect x="930" y="306" width="148" height="32" rx="8" class="g-box d-pill t-ext"/>
+<text x="1004" y="326.7" text-anchor="middle" class="g-t d-t">Sistemas propios</text>
+<text x="930" y="547" class="g-lab d-lab t-ext">MONITORIZACIÓN</text>
+<rect x="930" y="560" width="148" height="32" rx="8" class="g-box d-pill t-ext"/>
+<text x="1004" y="580.7" text-anchor="middle" class="g-t d-t">New Relic</text>
+</svg>
+<svg class="mb" viewBox="0 0 420 1048" role="img" aria-label="Plataforma de agentes de IA en un clúster OpenShift o en máquinas virtuales de Azure. Los consumidores, usuarios y sistemas, usan directamente los canales: una interfaz de chat (Open WebUI) o un orquestador de jobs. Los canales pasan el trabajo a los agentes (supervisores, especialistas y agente directo), que se comunican por A2A y usan las herramientas a través de servidores MCP remotos, locales y propios, conectados a SaaS, cloud pública y sistemas propios. Los agentes llaman a los modelos a través del LLM gateway, LiteLLM, hacia cualquier proveedor de modelos: Azure, AWS, Google, OpenAI, Anthropic o modelos propios en una VM con GPU, y guardan su estado en PostgreSQL. Los guardrails validan el tráfico de los canales en los dos sentidos. Canales, agentes y servidores MCP envían su telemetría por OpenTelemetry al OTel Collector, que la reparte a MLflow y a New Relic.">
+<defs><marker id="am-a2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="d-m t-a2a"/></marker><marker id="am-a2a-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L1,5 L10,9 z" class="d-m t-a2a"/></marker><marker id="am-dat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="d-m t-dat"/></marker><marker id="am-dat-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L1,5 L10,9 z" class="d-m t-dat"/></marker><marker id="am-ext" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="d-m t-ext"/></marker><marker id="am-ext-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L1,5 L10,9 z" class="d-m t-ext"/></marker><marker id="am-llm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="d-m t-llm"/></marker><marker id="am-llm-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L1,5 L10,9 z" class="d-m t-llm"/></marker><marker id="am-mcp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="d-m t-mcp"/></marker><marker id="am-mcp-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L1,5 L10,9 z" class="d-m t-mcp"/></marker><marker id="am-otel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="d-m t-otel"/></marker><marker id="am-otel-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L1,5 L10,9 z" class="d-m t-otel"/></marker><marker id="am-seg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="d-m t-seg"/></marker><marker id="am-seg-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L1,5 L10,9 z" class="d-m t-seg"/></marker><marker id="am-usr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="d-m t-usr"/></marker><marker id="am-usr-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L1,5 L10,9 z" class="d-m t-usr"/></marker></defs>
+<rect x="30" y="16" width="380" height="80" rx="12" class="g-ext"/>
+<rect x="30" y="132" width="180" height="120" rx="12" class="d-grp t-usr"/>
+<rect x="234" y="132" width="176" height="80" rx="12" class="d-grp t-seg"/>
+<rect x="30" y="288" width="180" height="160" rx="12" class="d-grp t-a2a"/>
+<rect x="234" y="328" width="176" height="80" rx="12" class="d-grp t-dat"/>
+<rect x="30" y="484" width="180" height="80" rx="12" class="d-grp t-llm"/>
+<rect x="234" y="484" width="176" height="160" rx="12" class="d-grp t-mcp"/>
+<rect x="30" y="600" width="180" height="160" rx="12" class="g-ext"/>
+<rect x="234" y="680" width="176" height="160" rx="12" class="g-ext"/>
+<rect x="30" y="796" width="180" height="120" rx="12" class="d-grp t-otel"/>
+<rect x="30" y="952" width="180" height="80" rx="12" class="g-ext"/>
+<path d="M120,96 V132" class="d-e t-usr" marker-end="url(#am-usr)"/>
+<path d="M210,172 H234" class="d-e t-seg" marker-end="url(#am-seg)" marker-start="url(#am-seg-s)"/>
+<path d="M120,252 V288" class="d-e t-a2a" marker-end="url(#am-a2a)"/>
+<path d="M210,368 H234" class="d-e t-dat" marker-end="url(#am-dat)"/>
+<path d="M120,448 V484" class="d-e t-llm" marker-end="url(#am-llm)"/>
+<path d="M210,428 H322 V484" class="d-e t-mcp" marker-end="url(#am-mcp)"/>
+<path d="M120,564 V600" class="d-e t-llm" marker-end="url(#am-llm)"/>
+<path d="M322,644 V680" class="d-e t-ext" marker-end="url(#am-ext)"/>
+<path d="M30,192 H13" class="d-e t-otel"/>
+<path d="M30,368 H13" class="d-e t-otel"/>
+<path d="M30,524 H13" class="d-e t-otel"/>
+<path d="M13,192 V856 H30" class="d-e t-otel" marker-end="url(#am-otel)"/>
+<path d="M120,916 V952" class="d-e t-otel" marker-end="url(#am-otel)"/>
+<path id="am-flow0" d="M120,96 V634" fill="none" stroke="none"/><circle r="4.5" class="g-pk"><animateMotion dur="7s" begin="0s" repeatCount="indefinite"><mpath href="#am-flow0"/></animateMotion></circle>
+<text x="44" y="37" class="g-lab d-lab t-ext">CONSUMIDORES</text>
+<rect x="105" y="50" width="110" height="32" rx="8" class="g-box d-pill t-ext"/>
+<text x="160" y="71" text-anchor="middle" class="g-t d-t">Usuarios</text>
+<rect x="225" y="50" width="110" height="32" rx="8" class="g-box d-pill t-ext"/>
+<text x="280" y="71" text-anchor="middle" class="g-t d-t">Sistemas</text>
+<text x="44" y="153" class="g-lab d-lab t-usr">CANALES</text>
+<rect x="44" y="166" width="152" height="32" rx="8" class="g-box d-pill t-usr"/>
+<text x="120" y="187" text-anchor="middle" class="g-t d-t">Open WebUI</text>
+<rect x="44" y="206" width="152" height="32" rx="8" class="g-box d-pill t-usr"/>
+<text x="120" y="227" text-anchor="middle" class="g-t d-t">Orquestador de jobs</text>
+<text x="248" y="153" class="g-lab d-lab t-seg">SEGURIDAD Y GOBIERNO</text>
+<rect x="248" y="166" width="148" height="32" rx="8" class="g-box d-pill t-seg"/>
+<text x="322" y="187" text-anchor="middle" class="g-t d-t">Guardrails</text>
+<text x="44" y="309" class="g-lab d-lab t-a2a">AGENTES</text>
+<rect x="44" y="322" width="152" height="32" rx="8" class="g-box d-pill t-a2a"/>
+<text x="120" y="343" text-anchor="middle" class="g-t d-t">Supervisores</text>
+<rect x="44" y="362" width="152" height="32" rx="8" class="g-box d-pill t-a2a"/>
+<text x="120" y="383" text-anchor="middle" class="g-t d-t">Especialistas</text>
+<rect x="44" y="402" width="152" height="32" rx="8" class="g-box d-pill t-a2a"/>
+<text x="120" y="423" text-anchor="middle" class="g-t d-t">Agente directo</text>
+<text x="248" y="349" class="g-lab d-lab t-dat">ESTADO</text>
+<rect x="248" y="362" width="148" height="32" rx="8" class="g-box d-pill t-dat"/>
+<text x="322" y="383" text-anchor="middle" class="g-t d-t">PostgreSQL</text>
+<text x="44" y="505" class="g-lab d-lab t-llm">LLM GATEWAY</text>
+<rect x="44" y="518" width="152" height="32" rx="8" class="g-box d-pill t-llm"/>
+<text x="120" y="539" text-anchor="middle" class="g-t d-t">LiteLLM</text>
+<text x="248" y="505" class="g-lab d-lab t-mcp">SERVIDORES MCP</text>
+<rect x="248" y="518" width="148" height="32" rx="8" class="g-box d-pill t-mcp"/>
+<text x="322" y="539" text-anchor="middle" class="g-t d-t">Remotos</text>
+<rect x="248" y="558" width="148" height="32" rx="8" class="g-box d-pill t-mcp"/>
+<text x="322" y="579" text-anchor="middle" class="g-t d-t">Locales</text>
+<rect x="248" y="598" width="148" height="32" rx="8" class="g-box d-pill t-mcp"/>
+<text x="322" y="619" text-anchor="middle" class="g-t d-t">Propios</text>
+<text x="44" y="621" class="g-lab d-lab t-id">MODELOS</text>
+<rect x="44" y="634" width="74" height="32" rx="8" class="g-box d-pill t-id"/>
+<text x="81" y="655" text-anchor="middle" class="g-t d-t">Azure</text>
+<rect x="122" y="634" width="74" height="32" rx="8" class="g-box d-pill t-id"/>
+<text x="159" y="655" text-anchor="middle" class="g-t d-t">AWS</text>
+<rect x="44" y="674" width="74" height="32" rx="8" class="g-box d-pill t-id"/>
+<text x="81" y="695" text-anchor="middle" class="g-t d-t">Google</text>
+<rect x="122" y="674" width="74" height="32" rx="8" class="g-box d-pill t-id"/>
+<text x="159" y="695" text-anchor="middle" class="g-t d-t">OpenAI</text>
+<rect x="44" y="714" width="74" height="32" rx="8" class="g-box d-pill t-id"/>
+<text x="81" y="735" text-anchor="middle" class="g-t d-t">Anthropic</text>
+<rect x="122" y="714" width="74" height="32" rx="8" class="g-box d-pill t-id"/>
+<text x="159" y="735" text-anchor="middle" class="g-t d-t">VM GPU</text>
+<text x="248" y="701" class="g-lab d-lab t-ext">HERRAMIENTAS</text>
+<rect x="248" y="714" width="148" height="32" rx="8" class="g-box d-pill t-ext"/>
+<text x="322" y="735" text-anchor="middle" class="g-t d-t">SaaS</text>
+<rect x="248" y="754" width="148" height="32" rx="8" class="g-box d-pill t-ext"/>
+<text x="322" y="775" text-anchor="middle" class="g-t d-t">Cloud pública</text>
+<rect x="248" y="794" width="148" height="32" rx="8" class="g-box d-pill t-ext"/>
+<text x="322" y="815" text-anchor="middle" class="g-t d-t">Sistemas propios</text>
+<text x="44" y="817" class="g-lab d-lab t-otel">OBSERVABILIDAD</text>
+<rect x="44" y="830" width="152" height="32" rx="8" class="g-box d-pill t-otel"/>
+<text x="120" y="851" text-anchor="middle" class="g-t d-t">OTel Collector</text>
+<rect x="44" y="870" width="152" height="32" rx="8" class="g-box d-pill t-otel"/>
+<text x="120" y="891" text-anchor="middle" class="g-t d-t">MLflow</text>
+<text x="44" y="973" class="g-lab d-lab t-ext">MONITORIZACIÓN</text>
+<rect x="44" y="986" width="152" height="32" rx="8" class="g-box d-pill t-ext"/>
+<text x="120" y="1007" text-anchor="middle" class="g-t d-t">New Relic</text>
 </svg>
       </div>
-      <figcaption>{SECTIONS.arquitecturaPie} <span class="swipe">Desliza para ver el diagrama entero.</span></figcaption>
+      <ul class="arch-leg" aria-label="Leyenda">
+        {LEGEND.map((l) => <li><svg width="26" height="10" aria-hidden="true"><path d="M1,5 H25" class={`d-e t-${l.t}`} /></svg>{l.label}</li>)}
+        <li><svg width="22" height="14" aria-hidden="true"><rect x="1" y="1" width="20" height="12" rx="3" class="g-ext" /></svg>Fuera del clúster</li>
+      </ul>
+      <figcaption>{SECTIONS.arquitecturaPie}</figcaption>
     </figure>
   </div>
 </section>
