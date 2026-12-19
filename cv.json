@@ -26,7 +26,7 @@
     "story": [
       "Desde pequeño he sido curioso y programador por vocación, lo que me ha llevado a probar y a intentar montar proyectos propios.",
       "Acabando la universidad empecé en NTT Data con automatizaciones en Python y de ahí pasé a DevOps e infraestructura cloud: desplegar y mantener clústeres de Kubernetes y OpenShift sobre Microsoft Azure, automatizar infraestructura con Terraform y Ansible, y montar observabilidad con New Relic y OpenTelemetry, con alertas y autoremediaciones.",
-      "Después di el salto a la inteligencia artificial: primero modelos de redes neuronales y machine learning, y después la IA generativa aplicada a procesos reales de negocio.",
+      "Después di el salto a la inteligencia artificial: primero modelos de redes neuronales y machine learning, y después la IA generativa aplicada a procesos reales de negocio. Trabajo con agentes de IA desde 2024, antes de que llegaran MCP y A2A.",
       "Hoy construyo sistemas de agentes y plataformas agénticas para empresa: framework propio, sistemas multi-agente con A2A, MCP servers propios, RAG, memoria, LLM gateway, guardrails y skills, cada componente en su pod. Lo que me diferencia es que no solo diseño agentes: sé llevarlos a producción con la infraestructura que necesitan debajo."
     ],
     "objective": "Seguir creciendo profesional y personalmente mientras construyo soluciones tecnológicas de alto impacto: plataformas de agentes de IA que lleguen a producción y equipos capaces de mantenerlas."
@@ -50,6 +50,24 @@
     }
   ],
   "certificates": [
+    {
+      "name": "Introduction to Model Context Protocol",
+      "date": "2026",
+      "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol",
+      "issuer": "Anthropic"
+    },
+    {
+      "name": "Model Context Protocol: Advanced Topics",
+      "date": "2026",
+      "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics",
+      "issuer": "Anthropic"
+    },
+    {
+      "name": "Introduction to agent skills",
+      "date": "2026",
+      "url": "https://anthropic.skilljar.com/introduction-to-agent-skills",
+      "issuer": "Anthropic"
+    },
     {
       "name": "CKAD: Certified Kubernetes Application Developer",
       "date": "2025",
@@ -83,22 +101,26 @@
       "url": "https://www.linkedin.com/company/ntt-data-europe-latam",
       "startDate": "Septiembre 2023",
       "endDate": null,
-      "summary": "Puesto: IST – Process & System Technician. Empecé con automatizaciones backend en Python, pasé a DevOps, Cloud y observabilidad, y hoy diseño, construyo y llevo a producción plataformas de agentes de IA para casos de uso corporativos.",
+      "summary": "Puesto oficial: IST – Process & System Technician. Plataforma de agentes de IA para clientes corporativos, con más de 5 casos de uso y más de 20 agentes; soy el referente técnico de la plataforma en un equipo de 6. Empecé con automatización, DevOps y machine learning, y desde mayo de 2024 trabajo como AI Engineer.",
       "responsibilities": [
         "Arquitectura de una plataforma de agentes de IA corporativa con framework propio, modular e independiente del proveedor de modelos.",
+        "Diseño de la arquitectura de la nueva versión de la plataforma, con mejoras en seguridad, guardrails y telemetría.",
         "Framework propio de agentes: base común para crear agentes nuevos con las mismas garantías de seguridad, trazabilidad y despliegue.",
         "Sistemas multi-agente: un orquestador coordina agentes especializados y reparte las tareas; los agentes se comunican con el estándar A2A (Agent-to-Agent).",
         "Agentes con LangChain: tool calling, cadenas y flujos sobre LLMs.",
-        "MCP servers propios (Model Context Protocol) a medida de cada cliente, que exponen sus APIs, datos y sistemas internos como herramientas para los agentes.",
-        "RAG: pipelines de ingesta de documentos, chunking, embeddings y búsqueda vectorial sobre el conocimiento de la empresa.",
+        "Más de 20 MCP servers propios (SDK oficial de Python) a medida de cada cliente: Jira, Bitbucket, Azure DevOps, SharePoint, Outlook, Azure, AWS, Terraform CLI o Document Intelligence, con permisos por herramienta.",
+        "RAG: pipelines de ingesta de documentos, chunking, embeddings y búsqueda vectorial con PostgreSQL y pgvector sobre el conocimiento de la empresa.",
         "Memoria de agentes a corto plazo (contexto de la conversación) y a largo plazo (información que debe persistir entre sesiones).",
-        "LLM Gateway como punto único de acceso a modelos: abstracción multi-proveedor, enrutado de modelos y control centralizado de uso.",
-        "Guardrails de seguridad para entornos corporativos: validación de entradas y salidas, detección de prompt injection, protección de datos sensibles y políticas de la empresa.",
+        "LLM gateway con LiteLLM sobre Azure AI Foundry como punto único de acceso a modelos: independiente del proveedor, enrutado de modelos y control centralizado de uso.",
+        "Guardrails por etapas (Guardrails AI y un motor propio) contra prompt injection y fuga de datos: validación de entradas y salidas, protección de datos sensibles y políticas de la empresa.",
         "Skills: capacidades empaquetadas y reutilizables que los agentes cargan cuando las necesitan.",
+        "Agente RAG conversacional sobre la documentación del cliente.",
         "Prompt y context engineering para controlar qué contexto recibe cada agente y obtener respuestas consistentes.",
+        "Patrón code mode en un agente para reducir su coste en tokens.",
         "Modelos en local con Ollama para desarrollo y pruebas.",
         "Cada componente de la plataforma de IA (orquestador, agentes, LLM gateway, guardrails, RAG, memoria y MCP servers) desplegado como microservicio en su propio pod, con escalado horizontal independiente.",
         "Despliegue y mantenimiento de clústeres Kubernetes y OpenShift en producción y preproducción sobre Microsoft Azure.",
+        "Instalación de Kubernetes con un rol de Ansible y despliegue de cada componente de la plataforma con Terraform, en producción y preproducción.",
         "Recursos de Kubernetes por servicio: Deployments, Services, ConfigMaps, Secrets, health probes, límites de recursos y escalado automático.",
         "Infraestructura como código con Terraform y gestión de configuración con Ansible.",
         "Pipelines CI/CD para construir, probar y desplegar servicios e imágenes de contenedor.",
@@ -106,29 +128,37 @@
         "Administración de servidores Linux, scripting en Bash y Nginx como servidor web y proxy inverso.",
         "Monitorización de aplicaciones, servidores Linux y clústeres Kubernetes con New Relic: dashboards y alertas.",
         "Autoremediaciones automáticas a partir de alertas de New Relic.",
-        "Instrumentación con OpenTelemetry: trazas, métricas y logs de servicios y de aplicaciones de IA, incluidas las llamadas de los agentes a modelos y herramientas.",
+        "Instrumentación con OpenTelemetry hacia MLflow y New Relic: trazas, métricas y logs de servicios y de agentes, incluidas sus llamadas a modelos y herramientas.",
+        "Detecté el sobreconsumo de OpenLIT (ClickHouse) y propuse migrar la telemetría de IA a MLflow.",
         "Logging, métricas y trazabilidad para garantizar la estabilidad de los sistemas.",
         "Herramientas de monitorización con AIOps.",
         "Automatizaciones en Python para procesos de negocio e infraestructura.",
         "Jobs y procesos programados con Rundeck y orquestación de flujos con Apache Airflow.",
         "APIs REST y microservicios en Python sobre PostgreSQL.",
-        "Modelos de machine learning y redes neuronales con TensorFlow.",
+        "Modelos de machine learning tradicional (clasificación binaria y regresión) y redes neuronales con TensorFlow y Keras.",
         "Desarrollo e integración de soluciones con inteligencia artificial en aplicaciones y procesos existentes.",
         "IA generativa aplicada a procesos reales de negocio.",
         "Desarrollo diario con agentes de código: Claude Code y OpenAI Codex.",
         "Harness engineering: instrucciones de proyecto, skills, subagentes, hooks y MCP para que los agentes de código trabajen con autonomía y de forma fiable.",
+        "Harness de desarrollo con IA para el equipo (skills, agentes y flujo Spec-Driven Development) y formación interna en varias sesiones de 1-2 h.",
+        "Agente de desarrollo integrado en Jira y Bitbucket: Jira Automation lo lanza, programa con Claude Code y deja una pull request para revisión humana.",
         "Verificación automática de lo que genera el agente con tests y linters.",
         "Casos de uso completos: análisis con negocio, diseño de arquitectura, desarrollo, despliegue y operación.",
+        "Referente técnico de la plataforma en un equipo de 6.",
+        "Analizo cada caso de uso al completo para separar lo que de verdad necesita IA de lo que es determinista y se resuelve con código: así optimizo el coste y la solución es más robusta.",
         "Herramientas a medida para necesidades muy específicas de cliente gracias a MCP servers propios.",
         "Preparado para montar una plataforma desde cero y coordinar a un equipo técnico en su construcción.",
         "Trabajo en equipo con metodología ágil."
       ],
       "achievements": [
-        "Construcción de una plataforma de agentes de IA modular y escalable: orquestador, LLM gateway, guardrails, RAG, memoria y MCP servers desplegados como servicios independientes en Kubernetes.",
-        "Casos de uso end-to-end para cliente, desde el análisis con negocio hasta producción, con herramientas MCP desarrolladas a medida para necesidades muy específicas.",
+        "Plataforma multi-agente para clientes corporativos con más de 5 casos de uso y más de 20 agentes, como referente técnico en un equipo de 6.",
+        "Más de 20 MCP servers propios con el SDK oficial de Python y permisos por herramienta.",
+        "Estimación de proyectos: de leer 1-3 documentos de 40-60 páginas a una conversación de 15-30 min con un agente que cataloga y presupuesta.",
+        "Revisión de 100-200 drifts de Terraform: de semanas a horas, con un agente que abre pull requests por lotes de 20 drifts anotados.",
+        "Agente de desarrollo integrado en Jira y Bitbucket que programa con Claude Code y deja pull requests para revisión humana.",
+        "Harness de desarrollo con IA (skills, agentes y Spec-Driven Development) y formación del equipo en sesiones internas de 1-2 h.",
         "Despliegue y operación de clústeres Kubernetes y OpenShift en entornos productivos sobre Microsoft Azure.",
         "Alertas y autoremediaciones con New Relic e instrumentación de servicios y agentes con OpenTelemetry.",
-        "Desarrollo con agentes de código (Claude Code, Codex) integrado en mi flujo de trabajo diario.",
         "Automatización de procesos generales con Python, Rundeck y Apache Airflow."
       ],
       "skills": {
@@ -157,12 +187,19 @@
         "Apache Airflow": "simple-icons:apacheairflow",
         "PostgreSQL": "simple-icons:postgresql",
         "Linux": "simple-icons:linux",
-        "Git": "mdi:git"
+        "Git": "mdi:git",
+        "LiteLLM": "mdi:swap-horizontal-circle-outline",
+        "Azure AI Foundry": "simple-icons:microsoftazure",
+        "MLflow": "simple-icons:mlflow",
+        "Keras": "simple-icons:keras",
+        "Jira": "simple-icons:jira",
+        "Bitbucket": "simple-icons:bitbucket",
+        "Azure DevOps": "simple-icons:azuredevops"
       },
       "phases": [
         {
           "name": "Backend y automatización",
-          "period": "Desde septiembre de 2023",
+          "period": "",
           "summary": "Automatizaciones en Python, APIs y procesos programados.",
           "tech": [
             "Python",
@@ -170,7 +207,8 @@
             "Rundeck",
             "Apache Airflow",
             "PostgreSQL"
-          ]
+          ],
+          "role": 0
         },
         {
           "name": "DevOps y Cloud",
@@ -185,7 +223,8 @@
             "CI/CD",
             "Azure",
             "Linux"
-          ]
+          ],
+          "role": 0
         },
         {
           "name": "Observabilidad y AIOps",
@@ -194,34 +233,39 @@
           "tech": [
             "New Relic",
             "OpenTelemetry"
-          ]
+          ],
+          "role": 0
         },
         {
           "name": "Machine learning e IA generativa",
           "period": "",
-          "summary": "Redes neuronales con TensorFlow y, después, IA generativa aplicada a procesos de negocio.",
+          "summary": "Machine learning y redes neuronales con TensorFlow y Keras; después, IA generativa aplicada a procesos de negocio.",
           "tech": [
             "TensorFlow",
+            "Keras",
             "Ollama",
             "LangChain"
-          ]
+          ],
+          "role": 0
         },
         {
           "name": "Agentic AI y plataformas de agentes",
-          "period": "Hoy",
-          "summary": "Plataforma de agentes con framework propio, MCP servers propios, A2A, RAG, memoria, LLM gateway, guardrails y skills, cada componente en su pod.",
+          "period": "",
+          "summary": "Plataforma multi-agente con framework propio, más de 20 MCP servers propios, A2A, RAG, memoria, LiteLLM como LLM gateway, guardrails por etapas y skills, cada componente en su propio servicio.",
           "tech": [
             "LangChain",
             "MCP",
             "A2A",
             "RAG",
-            "LLM Gateway",
+            "LiteLLM",
             "Guardrails",
+            "MLflow",
+            "OpenTelemetry",
             "Claude Code",
             "Codex",
-            "Kubernetes",
-            "OpenTelemetry"
-          ]
+            "Kubernetes"
+          ],
+          "role": 1
         }
       ],
       "areas": [
@@ -230,16 +274,19 @@
           "icon": "mdi:robot-outline",
           "items": [
             "Arquitectura de una plataforma de agentes de IA corporativa con framework propio, modular e independiente del proveedor de modelos.",
+            "Diseño de la arquitectura de la nueva versión de la plataforma, con mejoras en seguridad, guardrails y telemetría.",
             "Framework propio de agentes: base común para crear agentes nuevos con las mismas garantías de seguridad, trazabilidad y despliegue.",
             "Sistemas multi-agente: un orquestador coordina agentes especializados y reparte las tareas; los agentes se comunican con el estándar A2A (Agent-to-Agent).",
             "Agentes con LangChain: tool calling, cadenas y flujos sobre LLMs.",
-            "MCP servers propios (Model Context Protocol) a medida de cada cliente, que exponen sus APIs, datos y sistemas internos como herramientas para los agentes.",
-            "RAG: pipelines de ingesta de documentos, chunking, embeddings y búsqueda vectorial sobre el conocimiento de la empresa.",
+            "Más de 20 MCP servers propios (SDK oficial de Python) a medida de cada cliente: Jira, Bitbucket, Azure DevOps, SharePoint, Outlook, Azure, AWS, Terraform CLI o Document Intelligence, con permisos por herramienta.",
+            "RAG: pipelines de ingesta de documentos, chunking, embeddings y búsqueda vectorial con PostgreSQL y pgvector sobre el conocimiento de la empresa.",
             "Memoria de agentes a corto plazo (contexto de la conversación) y a largo plazo (información que debe persistir entre sesiones).",
-            "LLM Gateway como punto único de acceso a modelos: abstracción multi-proveedor, enrutado de modelos y control centralizado de uso.",
-            "Guardrails de seguridad para entornos corporativos: validación de entradas y salidas, detección de prompt injection, protección de datos sensibles y políticas de la empresa.",
+            "LLM gateway con LiteLLM sobre Azure AI Foundry como punto único de acceso a modelos: independiente del proveedor, enrutado de modelos y control centralizado de uso.",
+            "Guardrails por etapas (Guardrails AI y un motor propio) contra prompt injection y fuga de datos: validación de entradas y salidas, protección de datos sensibles y políticas de la empresa.",
             "Skills: capacidades empaquetadas y reutilizables que los agentes cargan cuando las necesitan.",
+            "Agente RAG conversacional sobre la documentación del cliente.",
             "Prompt y context engineering para controlar qué contexto recibe cada agente y obtener respuestas consistentes.",
+            "Patrón code mode en un agente para reducir su coste en tokens.",
             "Modelos en local con Ollama para desarrollo y pruebas."
           ]
         },
@@ -249,6 +296,7 @@
           "items": [
             "Cada componente de la plataforma de IA (orquestador, agentes, LLM gateway, guardrails, RAG, memoria y MCP servers) desplegado como microservicio en su propio pod, con escalado horizontal independiente.",
             "Despliegue y mantenimiento de clústeres Kubernetes y OpenShift en producción y preproducción sobre Microsoft Azure.",
+            "Instalación de Kubernetes con un rol de Ansible y despliegue de cada componente de la plataforma con Terraform, en producción y preproducción.",
             "Recursos de Kubernetes por servicio: Deployments, Services, ConfigMaps, Secrets, health probes, límites de recursos y escalado automático.",
             "Infraestructura como código con Terraform y gestión de configuración con Ansible.",
             "Pipelines CI/CD para construir, probar y desplegar servicios e imágenes de contenedor.",
@@ -262,7 +310,8 @@
           "items": [
             "Monitorización de aplicaciones, servidores Linux y clústeres Kubernetes con New Relic: dashboards y alertas.",
             "Autoremediaciones automáticas a partir de alertas de New Relic.",
-            "Instrumentación con OpenTelemetry: trazas, métricas y logs de servicios y de aplicaciones de IA, incluidas las llamadas de los agentes a modelos y herramientas.",
+            "Instrumentación con OpenTelemetry hacia MLflow y New Relic: trazas, métricas y logs de servicios y de agentes, incluidas sus llamadas a modelos y herramientas.",
+            "Detecté el sobreconsumo de OpenLIT (ClickHouse) y propuse migrar la telemetría de IA a MLflow.",
             "Logging, métricas y trazabilidad para garantizar la estabilidad de los sistemas.",
             "Herramientas de monitorización con AIOps."
           ]
@@ -274,7 +323,7 @@
             "Automatizaciones en Python para procesos de negocio e infraestructura.",
             "Jobs y procesos programados con Rundeck y orquestación de flujos con Apache Airflow.",
             "APIs REST y microservicios en Python sobre PostgreSQL.",
-            "Modelos de machine learning y redes neuronales con TensorFlow.",
+            "Modelos de machine learning tradicional (clasificación binaria y regresión) y redes neuronales con TensorFlow y Keras.",
             "Desarrollo e integración de soluciones con inteligencia artificial en aplicaciones y procesos existentes.",
             "IA generativa aplicada a procesos reales de negocio."
           ]
@@ -285,6 +334,8 @@
           "items": [
             "Desarrollo diario con agentes de código: Claude Code y OpenAI Codex.",
             "Harness engineering: instrucciones de proyecto, skills, subagentes, hooks y MCP para que los agentes de código trabajen con autonomía y de forma fiable.",
+            "Harness de desarrollo con IA para el equipo (skills, agentes y flujo Spec-Driven Development) y formación interna en varias sesiones de 1-2 h.",
+            "Agente de desarrollo integrado en Jira y Bitbucket: Jira Automation lo lanza, programa con Claude Code y deja una pull request para revisión humana.",
             "Verificación automática de lo que genera el agente con tests y linters."
           ]
         },
@@ -293,16 +344,30 @@
           "icon": "mdi:account-tie-outline",
           "items": [
             "Casos de uso completos: análisis con negocio, diseño de arquitectura, desarrollo, despliegue y operación.",
+            "Referente técnico de la plataforma en un equipo de 6.",
+            "Analizo cada caso de uso al completo para separar lo que de verdad necesita IA de lo que es determinista y se resuelve con código: así optimizo el coste y la solución es más robusta.",
             "Herramientas a medida para necesidades muy específicas de cliente gracias a MCP servers propios.",
             "Preparado para montar una plataforma desde cero y coordinar a un equipo técnico en su construcción.",
             "Trabajo en equipo con metodología ágil."
           ]
         }
+      ],
+      "roles": [
+        {
+          "name": "Automatización, DevOps y ML",
+          "startDate": "Septiembre 2023",
+          "endDate": "Abril 2024"
+        },
+        {
+          "name": "AI Engineer · Plataformas de agentes",
+          "startDate": "Mayo 2024",
+          "endDate": null
+        }
       ]
     },
     {
       "name": "NTT Data",
-      "position": "Becario",
+      "position": "Becario de TI · Infraestructura y DevOps",
       "location_type": "Híbrido",
       "url": "https://www.linkedin.com/company/ntt-data-europe-latam",
       "startDate": "Marzo 2023",
@@ -351,7 +416,7 @@
     },
     {
       "name": "Telefónica",
-      "position": "Becario",
+      "position": "Becario de TI",
       "location_type": "Presencial",
       "url": "https://www.telefonica.com/es/",
       "startDate": "Abril 2019",
@@ -770,6 +835,170 @@
         "Frontend",
         "Responsive Design"
       ]
+    },
+    {
+      "icon": "mdi:swap-horizontal-circle-outline",
+      "name": "LiteLLM",
+      "level": "",
+      "keywords": [
+        "LLM gateway",
+        "Multi-proveedor",
+        "Enrutado de modelos"
+      ]
+    },
+    {
+      "icon": "mdi:chat-processing-outline",
+      "name": "Open WebUI",
+      "level": "",
+      "keywords": [
+        "Interfaz de chat",
+        "Canal para agentes"
+      ]
+    },
+    {
+      "icon": "simple-icons:microsoftazure",
+      "name": "Azure AI Foundry",
+      "level": "",
+      "keywords": [
+        "Modelos en Azure",
+        "Despliegues de modelos"
+      ]
+    },
+    {
+      "icon": "simple-icons:vault",
+      "name": "Vault",
+      "level": "",
+      "keywords": [
+        "Gestión de secretos"
+      ]
+    },
+    {
+      "icon": "simple-icons:mlflow",
+      "name": "MLflow",
+      "level": "",
+      "keywords": [
+        "Trazas de LLM",
+        "Evals",
+        "LLMOps"
+      ]
+    },
+    {
+      "icon": "simple-icons:fastapi",
+      "name": "FastAPI",
+      "level": "",
+      "keywords": [
+        "APIs REST",
+        "Microservicios"
+      ]
+    },
+    {
+      "icon": "mdi:vector-polyline",
+      "name": "pgvector",
+      "level": "",
+      "keywords": [
+        "Base de datos vectorial",
+        "Embeddings",
+        "RAG"
+      ]
+    },
+    {
+      "icon": "simple-icons:keras",
+      "name": "Keras",
+      "level": "",
+      "keywords": [
+        "Redes neuronales",
+        "Clasificación",
+        "Regresión"
+      ]
+    },
+    {
+      "icon": "simple-icons:jira",
+      "name": "Jira",
+      "level": "",
+      "keywords": [
+        "Jira Automation",
+        "Gestión de proyectos"
+      ]
+    },
+    {
+      "icon": "simple-icons:bitbucket",
+      "name": "Bitbucket",
+      "level": "",
+      "keywords": [
+        "Repositorios",
+        "Pull requests"
+      ]
+    },
+    {
+      "icon": "simple-icons:azuredevops",
+      "name": "Azure DevOps",
+      "level": "",
+      "keywords": [
+        "Repos",
+        "Pipelines",
+        "Boards"
+      ]
+    },
+    {
+      "icon": "mdi:file-document-check-outline",
+      "name": "SDD (Spec-Driven Development)",
+      "level": "",
+      "keywords": [
+        "Especificación antes del código",
+        "Agentes de código"
+      ]
+    },
+    {
+      "icon": "mdi:autorenew",
+      "name": "Scrum",
+      "level": "",
+      "keywords": [
+        "Metodologías ágiles"
+      ]
+    },
+    {
+      "icon": "simple-icons:owasp",
+      "name": "OWASP Top 10 para LLM y agentes",
+      "level": "",
+      "keywords": [
+        "Prompt injection",
+        "Aplicaciones LLM",
+        "Aplicaciones agénticas"
+      ]
+    },
+    {
+      "icon": "mdi:scale-balance",
+      "name": "EU AI Act",
+      "level": "",
+      "keywords": [
+        "Regulación europea de IA",
+        "Niveles de riesgo"
+      ]
+    },
+    {
+      "icon": "mdi:clipboard-check-outline",
+      "name": "Evals",
+      "level": "",
+      "keywords": [
+        "Evaluación de agentes",
+        "Calidad de respuestas"
+      ]
+    },
+    {
+      "icon": "mdi:gavel",
+      "name": "LLM-as-a-judge",
+      "level": "",
+      "keywords": [
+        "Evaluación automática con modelos"
+      ]
+    },
+    {
+      "icon": "mdi:magnify-scan",
+      "name": "MCP Inspector",
+      "level": "",
+      "keywords": [
+        "Testing de MCP servers"
+      ]
     }
   ],
   "languages": [
@@ -819,7 +1048,7 @@
         "MCP servers propios para conectar agentes con las APIs, datos y sistemas internos de cada cliente.",
         "RAG: ingesta de documentos, chunking, embeddings y búsqueda vectorial sobre conocimiento corporativo.",
         "Memoria de agentes a corto y largo plazo para mantener el contexto entre conversaciones y tareas.",
-        "LLM Gateway: punto único de acceso a modelos con enrutado multi-proveedor y control de uso.",
+        "LLM gateway con LiteLLM: punto único de acceso a modelos con enrutado multi-proveedor y control de uso.",
         "Guardrails de seguridad: validación de entradas y salidas, prompt injection y datos sensibles.",
         "Skills reutilizables que amplían las capacidades de los agentes sin tocar su núcleo."
       ]
@@ -833,6 +1062,29 @@
         "Harness engineering: instrucciones de proyecto, skills, subagentes, hooks y MCP para que el agente trabaje con autonomía y de forma fiable.",
         "Prompt y context engineering para obtener resultados consistentes.",
         "Revisión y verificación automática de lo que genera el agente con tests y linters."
+      ]
+    },
+    {
+      "name": "Seguridad de IA",
+      "icon": "mdi:shield-lock-outline",
+      "isActive": true,
+      "highlights": [
+        "Guardrails por etapas en las llamadas a modelos (Guardrails AI y motor propio) contra prompt injection y fuga de datos.",
+        "OWASP Top 10 para aplicaciones LLM y para aplicaciones agénticas.",
+        "EU AI Act: el marco regulatorio europeo aplicado al diseño de cada caso de uso.",
+        "Permisos por herramienta en los MCP servers: cada agente ve solo las operaciones que necesita.",
+        "Gestión de secretos con Vault."
+      ]
+    },
+    {
+      "name": "Evals y observabilidad LLM (LLMOps)",
+      "icon": "mdi:chart-timeline-variant",
+      "isActive": true,
+      "highlights": [
+        "Evals de agentes, también con LLM-as-a-judge.",
+        "Trazas de servicios y agentes con OpenTelemetry hacia MLflow y New Relic.",
+        "Testing de agentes y MCP servers con MCP Inspector, trazas y logs.",
+        "Coste bajo control: consumo de tokens de los agentes y de la propia telemetría."
       ]
     },
     {
@@ -865,7 +1117,7 @@
       "icon": "mdi:brain",
       "isActive": true,
       "highlights": [
-        "Diseño y desarrollo de modelos de aprendizaje automático y redes neuronales con TensorFlow.",
+        "Diseño y desarrollo de modelos de aprendizaje automático (clasificación y regresión) y redes neuronales con TensorFlow y Keras.",
         "Desarrollo de soluciones con Python y librerías de IA.",
         "Integración de IA generativa en procesos reales de negocio.",
         "LLMs en local con Ollama para desarrollo y pruebas."
@@ -877,7 +1129,7 @@
       "isActive": true,
       "highlights": [
         "Automatizaciones en Python para procesos de negocio e infraestructura.",
-        "Diseño y desarrollo de APIs, servicios escalables y microservicios en Python.",
+        "Diseño y desarrollo de APIs, servicios escalables y microservicios en Python con FastAPI.",
         "Programación avanzada en Python.",
         "Gestión eficiente de bases de datos y lógica de negocio.",
         "Base en Java y C#."
@@ -889,8 +1141,10 @@
       "isActive": true,
       "highlights": [
         "Casos de uso completos: análisis con negocio, arquitectura, desarrollo, despliegue y operación.",
+        "Analizo cada caso de uso al completo para separar lo que de verdad necesita IA de lo que es determinista y se resuelve con código: así optimizo el coste y la solución es más robusta.",
         "Herramientas a medida para necesidades muy específicas de cliente gracias a MCP servers propios.",
-        "Preparado para montar una plataforma desde cero y coordinar a un equipo técnico en su construcción."
+        "Preparado para montar una plataforma desde cero y coordinar a un equipo técnico en su construcción.",
+        "Referente técnico de la plataforma en un equipo de 6 y formación interna del equipo."
       ]
     },
     {

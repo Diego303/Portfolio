@@ -1,21 +1,37 @@
 ---
 import { SECTIONS } from "@/data/site";
-import { USE_CASE } from "@/data/useCase";
+import { USE_CASE_FACTS, USE_CASES } from "@/data/useCase";
 ---
 
 <section class="block" id="caso">
-  <div class="wrap grid">
-    <div class="side"><h2>Caso de uso<i></i></h2><p>{SECTIONS.caso}</p></div>
-    <!-- AFINA ESTE CASO: cambia el sector, el problema y el resultado por los de tu proyecto real. Sin cifras si no puedes darlas. -->
-    <article class="case">
-      <div class="case-head">
-        <span class="case-tag">{USE_CASE.tag}</span>
-        <h3>{USE_CASE.title}</h3>
-      </div>
-      <dl class="case-steps">
-        {USE_CASE.steps.map((s, i) => <div><dt><span>{i + 1}</span>{s.title}</dt><dd>{s.text}</dd></div>)}
-      </dl>
-      <div class="ptags case-stack">{USE_CASE.stack.map((t) => <i>{t}</i>)}</div>
-    </article>
+  <div class="wrap">
+    <div class="arch-head">
+      <h2>Casos de uso<i></i></h2>
+      <p>{SECTIONS.caso}</p>
+    </div>
+    <ul class="facts case-facts">
+      {USE_CASE_FACTS.map((f) => <li><b>{f.value}</b><span>{f.label}</span></li>)}
+    </ul>
+    <div class="cases">{
+      USE_CASES.map((c) => (
+        <article class="case">
+          <div class="case-head">
+            <span class="case-tag">{c.tag}</span>
+            <h3>{c.title}</h3>
+          </div>
+          {c.metric && (
+            <p class="case-metric">
+              <span class="cm-from"><small>Antes</small>{c.metric.before}</span>
+              <span class="cm-arrow" aria-hidden="true">→</span>
+              <span class="cm-to"><small>Ahora</small>{c.metric.after}</span>
+            </p>
+          )}
+          <dl class="case-steps">
+            {c.steps.map((s, i) => <div><dt><span>{i + 1}</span>{s.title}</dt><dd>{s.text}</dd></div>)}
+          </dl>
+          <div class="ptags case-stack">{c.stack.map((t) => <i>{t}</i>)}</div>
+        </article>
+      ))
+    }</div>
   </div>
 </section>
