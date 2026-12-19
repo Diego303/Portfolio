@@ -26,7 +26,18 @@ import { SECTIONS } from "@/data/site";
                 <h3>{job.position}</h3>
                 {where}
                 <p class="desc">{job.summary}</p>
-                <ol class="phases" aria-label={`Etapas en ${job.name}`}>{job.phases.map((ph, i) => <li><span class="n">{i + 1}</span><div><b>{ph.name}</b>{ph.period && <em>{ph.period}</em>}<span>{ph.summary}</span><span class="chips">{ph.tech.map((t) => <i>{t}</i>)}</span></div></li>)}</ol>
+                {
+                  // Las etapas, agrupadas por el puesto en que se hicieron (roles), con la numeración seguida.
+                  (job.roles ?? [undefined]).map((role, r) => {
+                    const phases = job.phases!.map((ph, i) => ({ ph, i })).filter(({ ph }) => !role || ph.role === r);
+                    return (
+                      <div class="role">
+                        {role && <p class="role-head"><b>{role.name}</b><span>{period(role.startDate, role.endDate)}</span></p>}
+                        <ol class="phases" aria-label={role ? `Etapas como ${role.name}` : `Etapas en ${job.name}`}>{phases.map(({ ph, i }) => <li><span class="n">{i + 1}</span><div><b>{ph.name}</b>{ph.period && <em>{ph.period}</em>}<span>{ph.summary}</span><span class="chips">{ph.tech.map((t) => <i>{t}</i>)}</span></div></li>)}</ol>
+                      </div>
+                    );
+                  })
+                }
                 <p class="muted" style="font-size:13.5px;margin-top:10px">{SECTIONS.experienciaEtapas}</p>
                 <details>
                   <summary>Áreas de trabajo <small>{job.areas.length} áreas</small></summary>
